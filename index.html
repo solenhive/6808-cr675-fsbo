@@ -491,12 +491,12 @@ body:has(.tp.open) .cbar{display:none!important}
     <div>
       <span class="kicker">Private Showings</span>
       <h2>See it <em>in person</em>.</h2>
-      <p>Leave your name and a phone or email &mdash; the owner will reach out personally to set a time.</p>
+      <p>Leave your name and phone number &mdash; the owner will reach out personally to set a time.</p>
     </div>
     <div>
       <form id="quick-form" autocomplete="on">
         <input name="name" type="text" required placeholder="Your name" autocomplete="name" aria-label="Your name">
-        <input name="contact" type="text" required placeholder="Phone or email" autocomplete="tel" aria-label="Phone or email">
+        <input name="phone" type="tel" required pattern="(?:\D*\d){10,15}\D*" title="Please enter a phone number with area code" placeholder="Phone number" autocomplete="tel" aria-label="Phone number">
         <button type="submit">Request a Showing</button>
         <p class="qf-alt">Or call / text <a href="tel:+19412246740" data-ct="quick">941-224-6740</a></p>
       </form>
@@ -810,8 +810,8 @@ body:has(.tp.open) .cbar{display:none!important}
         <input type="hidden" name="ga_client_id" id="lf-cid"><input type="hidden" name="source" id="lf-src"><input id="lf-name" name="name" type="text" required placeholder="Your name" autocomplete="name">
         <label for="lf-email">Email</label>
         <input id="lf-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
-        <label for="lf-phone">Phone <span style="opacity:.55;letter-spacing:.1em">&middot; optional</span></label>
-        <input id="lf-phone" name="phone" type="tel" placeholder="(941) 555-0100" autocomplete="tel">
+        <label for="lf-phone">Phone</label>
+        <input id="lf-phone" name="phone" type="tel" required pattern="(?:\D*\d){10,15}\D*" title="Please enter a phone number with area code" placeholder="(941) 555-0100" autocomplete="tel">
         <label>Are you a realtor?</label>
         <div class="lf-radio">
           <label><input type="radio" name="realtor" value="Yes"> Yes</label>
@@ -916,8 +916,8 @@ new IntersectionObserver(es=>{pastHero=!es[0].isIntersecting;upd()}).observe(her
 new IntersectionObserver(es=>{atForm=es[0].isIntersecting;upd()},{threshold:.15}).observe(nf);
 const qf=document.getElementById('quick-form');let started=false;
 qf.addEventListener('input',()=>{if(!started){started=true;window.gtag&&gtag('event','form_start',{event_category:'form',event_label:'quick'})}});
-qf.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(qf),c=(d.get('contact')||'').trim(),src=(typeof leadSource==='function'?leadSource():'');
- const b=new URLSearchParams();b.set('name',d.get('name'));if(c.includes('@'))b.set('email',c);else b.set('phone',c);
+qf.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(qf),c=(d.get('phone')||'').trim(),src=(typeof leadSource==='function'?leadSource():'');
+ const b=new URLSearchParams();b.set('name',d.get('name'));b.set('phone',c);
  b.set('realtor','No');b.set('source',src);if(window.gaCid)b.set('ga_client_id',window.gaCid);b.set('message','[Quick showing request] [Source: '+src+']');
  qf.querySelector('button').disabled=true;
  try{await fetch('https://script.google.com/macros/s/AKfycby9RaqCAm--RnDxvfnWW_3J3yt3PDIBrzG8rop9Z0yxrBfcq2ZsTN0DXTBh0rt76hMtsw/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b})}catch(err){}
