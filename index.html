@@ -383,7 +383,7 @@ footer b{color:var(--brass-soft);letter-spacing:.18em;text-transform:uppercase}
 #estate-map .leaflet-tile-pane{filter:grayscale(1) sepia(.32) hue-rotate(0deg) saturate(.75) contrast(.92) brightness(1.06)}
 .loc-map::after{content:"";position:absolute;inset:0;background:rgba(53,55,58,.10);mix-blend-mode:multiply;pointer-events:none;z-index:401}
 .loc-map::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(117,98,79,.35),inset 0 0 60px rgba(36,38,40,.18);pointer-events:none;z-index:402}
-.em-pin{position:relative}
+.em-pin{position:absolute}
 .em-home{width:36px;height:36px;border-radius:50%;background:var(--pine);border:2px solid var(--brass);box-shadow:0 0 0 6px rgba(117,98,79,.25),0 6px 16px rgba(36,38,40,.35);display:grid;place-items:center}
 .em-home svg{width:18px;height:18px;stroke:var(--brass-soft);fill:none;stroke-width:1.9}
 .em-legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin-top:.9rem;padding:0;list-style:none}
@@ -404,7 +404,7 @@ footer b{color:var(--brass-soft);letter-spacing:.18em;text-transform:uppercase}
 .loc li.poi{cursor:pointer}
 .loc li.poi .n::before{content:attr(data-k);display:inline-grid;place-items:center;width:1.25rem;height:1.25rem;margin-right:.5rem;border-radius:50%;background:var(--brass);color:var(--pine-deep);font-size:.66rem;font-weight:700;vertical-align:.1em}
 .loc li.poi:hover .n{color:var(--pine);text-decoration:underline;text-decoration-color:var(--brass)}
-@media(max-width:600px){.leaflet-tooltip.em-tip{font-size:.62rem;padding:.25rem .45rem}.leaflet-tooltip.em-tip b{font-size:.74rem}.em-home{width:30px;height:30px}.em-home svg{width:15px;height:15px}.em-dot{width:24px;height:24px;font-size:.7rem}}
+@media(max-width:600px){.leaflet-tooltip.em-tip{font-size:.62rem;padding:.25rem .45rem}.leaflet-tooltip.em-tip b{font-size:.74rem}.em-home{width:30px;height:30px;margin:3px}.em-home svg{width:15px;height:15px}.em-dot{width:24px;height:24px;margin:3px;font-size:.7rem}}
 .loc-dir{display:inline-block;margin-top:1rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(117,98,79,.5);padding-bottom:.25rem;transition:.25s}
 .loc-dir:hover{color:var(--pine);border-color:var(--pine)}
 .loc h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin:0 0 .4rem;display:flex;align-items:center;gap:.6rem}
